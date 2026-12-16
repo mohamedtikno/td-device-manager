@@ -53,6 +53,7 @@
         <button class="btn" data-reboot="normal" type="button">إعادة تشغيل عادية</button>
         <button class="btn btn-ghost" data-reboot="recovery" type="button">ريكفري</button>
         <button class="btn btn-ghost" data-reboot="bootloader" type="button">بوت لودر</button>
+        <button class="btn btn-primary" data-reboot="fastboot-tab" type="button">ادخل وضع fastboot</button>
       </div>
     </div>
 
@@ -136,11 +137,89 @@
     </div>
   </section>
 
+  <section class="tab-panel hidden" id="tab-fastboot">
+    <div class="card">
+      <h3>fastboot — قراءة فقط</h3>
+      <p class="hint">ده وضع التشخيص اللي بيشتغل قبل أندرويد. التطبيق بيقرا بيانات الجهاز بس. مفيش أي كتابة أو فلاش من المتصفح.</p>
+      <div class="row wrap">
+        <button id="fbConnect" class="btn btn-primary" type="button">اختار جهاز في وضع fastboot</button>
+        <button id="fbReboot" class="btn btn-ghost hidden" type="button">اطلع من fastboot للنظام</button>
+        <button id="fbClose" class="btn btn-ghost hidden" type="button">افصل</button>
+      </div>
+      <p class="hint" id="fbStatus">مفيش جهاز fastboot متصل.</p>
+    </div>
+
+    <div id="fbLock" class="card hidden"></div>
+    <div id="fbInfo" class="grid hidden"></div>
+
+    <div class="card">
+      <h3>قبل ما تبدأ</h3>
+      <ul class="list">
+        <li>تدخل الوضع من تاب الجهاز بزر «ادخل وضع fastboot»، أو من الكمبيوتر بأمر adb reboot bootloader.</li>
+        <li>لازم تعريف Android Bootloader Interface على ويندوز، وده بييجي مع تعريف Google USB Driver.</li>
+        <li>لو البوت لودر مقفول، الفلاش مش ممكن على الجهاز ده أصلاً وأي أداة هترفض. التطبيق بيقولك الحالة قبل أي حاجة.</li>
+      </ul>
+    </div>
+  </section>
+
   <section class="tab-panel hidden" id="tab-drivers">
     <div class="card">
-      <h3>تعريفات USB</h3>
-      <p class="hint">لينكات رسمية من مواقع الشركات. إحنا مش بنستضيف أي ملفات تعريف عندنا. على ويندوز 10 و11 كتير من الأجهزة بتشتغل بتعريف عام، ولو مش اشتغل نزّل تعريف الشركة.</p>
+      <h3>أدوات adb و fastboot الرسمية</h3>
+      <p class="hint">من جوجل، مجانية، من غير أي حاجة من عندنا.</p>
+      <div class="list-drivers">
+        <a class="driver" href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">
+          <span><span class="dname">Platform Tools (adb + fastboot)</span><br><span class="dsub">صفحة التحميل الرسمية من Android Developers</span></span>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="driver" href="https://developer.android.com/studio/command-line/adb" target="_blank" rel="noopener">
+          <span><span class="dname">دليل adb الرسمي</span><br><span class="dsub">شرح الأوامر والاستخدام من جوجل</span></span>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>تعريفات USB لكل ماركة</h3>
+      <p class="hint">لينكات رسمية من مواقع الشركات. إحنا مش بنستضيف أي ملفات تعريف عندنا. اضغط على أي ماركة تشوف خطوات التثبيت على ويندوز.</p>
       <div id="driversList" class="list-drivers"></div>
+    </div>
+
+    <div class="card">
+      <h3>أدوات الفلاش الرسمية</h3>
+      <p class="hint">الفلاش من المتصفح <b>مش موجود</b> في التطبيق ده ومش هيتضاف: الكتابة على أقسام النظام من المتصفح ممكن تقفل الجهاز نهائيًا لو الاتصال اتقطع في نص الكتابة. الطريق الصح هو أداة الشركة المصنعة على ويندوز.</p>
+      <ul class="list">
+        <li><b>سامسونج:</b> Odin، وبتتوزع في مراكز الصيانة المعتمدة. التحديثات الرسمية للجمهور بتيجي بـ Smart Switch.</li>
+        <li><b>ميديا تيك</b> (Infinix و Tecno و itel وغيرهم): SP Flash Tool، وبتتوزع للشركات مش للجمهور.</li>
+        <li><b>كوالكوم</b> (شاومي وأوبو وفيفو وغيرهم): QFIL / QPST، برضه أدوات مراكز صيانة.</li>
+        <li><b>جوجل (Pixel):</b> صور النظام الرسمية مع platform-tools، والفلاش بـ fastboot من الكمبيوتر.</li>
+        <li><b>هواوي وهونر:</b> HiSuite وأدوات الخدمة الرسمية.</li>
+      </ul>
+      <p class="hint">مش بنحط لينكات لأدوات مش رسمية زي Odin و SP Flash و QFIL، لأن النسخ المنتشرة على الإنترنت معدّلة وبتضر الأجهزة. الأمان إنك تستخدم أداة الشركة الرسمية أو تروح لمركز صيانة معتمد.</p>
+      <div class="list-drivers">
+        <a class="driver" href="https://developers.google.com/android/images" target="_blank" rel="noopener">
+          <span><span class="dname">صور نظام Pixel الرسمية</span><br><span class="dsub">من Google Developers</span></span>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="driver" href="https://www.samsung.com/us/support/owners/app/smart-switch" target="_blank" rel="noopener">
+          <span><span class="dname">Samsung Smart Switch</span><br><span class="dsub">التحديث الرسمي من سامسونج</span></span>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>خطوات التثبيت على ويندوز (لكل الماركات)</h3>
+      <ol class="list">
+        <li>نزّل التعريف من لينك الشركة وفك الضغط في فولدر.</li>
+        <li>على الموبايل: فعّل «خيارات المطورين» ثم «تصحيح USB».</li>
+        <li>وصّل الكابل، وفي ويندوز افتح «مدير الأجهزة» (Device Manager).</li>
+        <li>هتلاقي الجهاز غالباً تحت «Other devices» أو «Android» بعلامة تحذير.</li>
+        <li>كليك يمين على الجهاز ← Update driver ← Browse my computer ← اختار فولدر التعريف ← Next.</li>
+        <li>بعد التثبيت لازم يظهر تحت «Android Device» باسم Android ADB Interface أو Android Composite ADB Interface.</li>
+        <li>افتح التطبيق ده في كروم، اضغط «وصّل الجهاز»، ووافق على رسالة «السماح» اللي تظهر على الموبايل.</li>
+        <li>لو لسه مش ظاهر: جرّب كابل تاني (كابل شحن فقط مش بينفع)، وغيّر وضع USB من «شحن» إلى «نقل ملفات».</li>
+      </ol>
+      <p class="hint">وضع fastboot محتاج تعريف «Android Bootloader Interface»، وده بييجي مع تعريف Google USB Driver.</p>
     </div>
     <div class="card">
       <h3>حدود الاستخدام</h3>
@@ -178,6 +257,8 @@
     <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg></span>الشاشة</button>
   <button class="tab" data-tab="files" type="button">
     <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>الملفات</button>
+  <button class="tab" data-tab="fastboot" type="button">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>فاستبوت</button>
   <button class="tab" data-tab="drivers" type="button">
     <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></svg></span>التعريفات</button>
 </nav>
