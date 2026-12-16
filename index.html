@@ -44,6 +44,17 @@
     </div>
 
     <div id="devInfo" class="grid hidden"></div>
+    <div id="sysInfo" class="grid hidden"></div>
+
+    <div class="card hidden" id="rebootCard">
+      <h3>إعادة تشغيل الجهاز</h3>
+      <p class="hint">الاتصال بالجهاز هيتقطع بعد إعادة التشغيل، وترجع توصّله من جديد.</p>
+      <div class="row wrap">
+        <button class="btn" data-reboot="normal" type="button">إعادة تشغيل عادية</button>
+        <button class="btn btn-ghost" data-reboot="recovery" type="button">ريكفري</button>
+        <button class="btn btn-ghost" data-reboot="bootloader" type="button">بوت لودر</button>
+      </div>
+    </div>
 
     <div class="card" id="devNotes">
       <h3>إيه اللي بيتم على الجهاز</h3>
@@ -66,7 +77,12 @@
         <input id="appSearch" class="input" type="search" placeholder="ابحث بالاسم أو الباكدج">
         <button id="appsRefresh" class="btn btn-ghost" type="button">تحديث</button>
       </div>
-      <p class="hint" id="appsHint">الاسم المعروض مشتق من اسم الباكدج. الحجم لملف APK الأساسي.</p>
+      <div class="row wrap">
+        <button id="exportCsv" class="btn btn-ghost" type="button">تصدير CSV</button>
+        <button id="exportJson" class="btn btn-ghost" type="button">تصدير JSON</button>
+      </div>
+      <p class="hint" id="appsHint">الحجم لملف APK الأساسي. الأسماء الحقيقية بتتجاب من ملف كل تطبيق، ولو مقدرناش نقراها بنستخدم الاسم المشتق من الباكدج.</p>
+      <p class="hint" id="labelStatus"></p>
       <div id="appsList" class="list-apps"></div>
       <p id="appsEmpty" class="empty hidden">مفيش نتائج.</p>
     </div>
@@ -80,6 +96,24 @@
       <div id="shotWrap" class="shot-wrap hidden">
         <img id="shotImg" alt="سكرين شوت من الجهاز">
         <a id="shotDownload" class="btn btn-ghost" download="screenshot.png">تنزيل الصورة</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>تسجيل الشاشة</h3>
+      <p class="hint">التسجيل بيشتغل على الجهاز نفسه وبعدين بيتنزّل عندك. اختار المدة، وسيب الشاشة مفتوحة.</p>
+      <div class="row wrap">
+        <select id="recLen" class="input ltr" dir="ltr">
+          <option value="10">10 ثانية</option>
+          <option value="20" selected>20 ثانية</option>
+          <option value="30">30 ثانية</option>
+          <option value="60">60 ثانية</option>
+        </select>
+        <button id="recBtn" class="btn btn-primary" type="button">ابدأ التسجيل</button>
+      </div>
+      <p class="hint" id="recStatus"></p>
+      <div id="recWrap" class="shot-wrap hidden">
+        <a id="recDownload" class="btn btn-ghost" download="screenrecord.mp4">تنزيل التسجيل</a>
       </div>
     </div>
   </section>
